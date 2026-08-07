@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>KoikatuManager.Modules</AssemblyName>
+    <RootNamespace>KoikatuManager.Modules</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KoikatuManager.Core\KoikatuManager.Core.csproj" />
+  </ItemGroup>
+</Project>

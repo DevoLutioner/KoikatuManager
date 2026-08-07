@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0-windows7.0": {
+      "System.Diagnostics.EventLog": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "fdYxcRjQqTTacKId/2IECojlDSFvp7LP5N78+0z/xH7v/Tuw5ZAxu23Y6PTCRinqyu2ePx+Gn1098NC6jM6d+A=="
+      },
+      "koikatumanager.core": {
+        "type": "Project"
+      },
+      "koikatumanager.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "KoikatuManager.Core": "[3.2.2, )",
+          "System.Diagnostics.EventLog": "[8.0.0, )"
+        }
+      },
+      "koikatumanager.modules": {
+        "type": "Project",
+        "dependencies": {
+          "KoikatuManager.Core": "[3.2.2, )"
+        }
+      }
+    },
+    "net8.0-windows7.0/win-x64": {
+      "System.Diagnostics.EventLog": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "fdYxcRjQqTTacKId/2IECojlDSFvp7LP5N78+0z/xH7v/Tuw5ZAxu23Y6PTCRinqyu2ePx+Gn1098NC6jM6d+A=="
+      }
+    }
+  }
+}

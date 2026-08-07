@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "kitVersion": "1.0.0",
+  "bepinexVersion": "5.4.23.5",
+  "components": [
+    {
+      "name": "BepInEx 5 (official win-x64)",
+      "version": "5.4.23.5",
+      "source": "https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5"
+    },
+    {
+      "name": "IPALoaderX",
+      "version": "1.2.4",
+      "source": "https://github.com/BepInEx/IPALoaderX/releases/tag/v1.2.4"
+    },
+    {
+      "name": "BepisPlugins (ExtensibleSaveFormat patcher)",
+      "version": "r21.1.3",
+      "source": "https://github.com/IllusionMods/BepisPlugins/releases/tag/r21.1.3"
+    },
+    {
+      "name": "KK_VR (KK_MainGameVR native patcher)",
+      "version": "2.7",
+      "source": "https://github.com/IllusionMods/KKS_VR/releases/tag/v2.7"
+    }
+  ],
+  "files": [
+    {
+      "path": ".doorstop_version",
+      "size": 5,
+      "sha256": "75A2F501000D4FE28F74BC7EE66DAE5581959D28B6C44F0C1B0C05CD5BA261E6",
+      "required": true,
+      "purpose": "Doorstop 版本标记"
+    },
+    {
+      "path": "doorstop_config.ini",
+      "size": 1460,
+      "sha256": "4D5C6DFA0F771C6A5B1B0C559ACA0BD0ECE7D08B08FFF894708DC3B73CE73CFC",
+      "required": true,
+      "purpose": "Doorstop 4 启动配置"
+    },
+    {
+      "path": "winhttp.dll",
+      "size": 26112,
+      "sha256": "8C6CDBC38836DEE87E3368F5DE1994D7C0CCEBF29E4CE7ABA3C0981F9375412C",
+      "required": true,
+      "purpose": "Doorstop 注入器"
+    },
+    {
+      "path": "BepInEx/core/0Harmony.dll",
+      "size": 204800,
+      "sha256": "1A21CC03424FC82C3DD1346905D16494536B9595AE4162228D99FB7C285C1031",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/0Harmony.xml",
+      "size": 267107,
+      "sha256": "D1F02FC3ADA3A13DA307DE421225BFE56EBE24064370980979391C4BE021672F",
+      "required": true,
+      "purpose": "BepInEx 核心文档"
+    },
+    {
+      "path": "BepInEx/core/0Harmony20.dll",
+      "size": 112640,
+      "sha256": "C755A5AB2712915A32F9A850D580A8C1B70FF1653BC76600F2767AA8FFCCC663",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.dll",
+      "size": 128512,
+      "sha256": "8255B28902886085C578B9E427D3073C97002DB85176D2090CDEDA90EF14CE70",
+      "required": true,
+      "purpose": "BepInEx 核心库"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Harmony.dll",
+      "size": 6656,
+      "sha256": "00C8F2AC48593E4D45CE4EB26CE4E68B18113C5C489B38B8BF0850F65830D601",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Harmony.xml",
+      "size": 4056,
+      "sha256": "A04FEDF08F7C81F5D01ABA6F2840A7FFCE50B79BBD24587D8DBE69AB73971D29",
+      "required": true,
+      "purpose": "BepInEx 核心文档"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Preloader.dll",
+      "size": 43008,
+      "sha256": "55D3895351A9D16B63B6F35F1C01B44AC650979E853D0BD3A442B92A082AF64F",
+      "required": true,
+      "purpose": "BepInEx 预加载入口"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Preloader.xml",
+      "size": 7964,
+      "sha256": "33275B2783B7B99495A02C098EE86D6A9A2783E884A5C9369021F20C94CF99E7",
+      "required": true,
+      "purpose": "BepInEx 核心文档"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.xml",
+      "size": 89835,
+      "sha256": "7BA2266061B9F8A9F146218A312BFDD0D7F2B53A99A7E66C957215C6B66CA0D7",
+      "required": true,
+      "purpose": "BepInEx 核心文档"
+    },
+    {
+      "path": "BepInEx/core/HarmonyXInterop.dll",
+      "size": 23552,
+      "sha256": "7CE1342D3AFA0334B59A3E38C0AED15E162B9ABE9D46F95F34BE44AF47F3B493",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.dll",
+      "size": 339456,
+      "sha256": "7AE470288FFF4A402899C254D0A76CEFEF55877F5C54F96E83C797CC5BB6E2F6",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Mdb.dll",
+      "size": 43008,
+      "sha256": "5896D1898F616701FFF18F3B2C71E6B844D2390EF9F41E1C5FCCCE8CB27C698E",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Pdb.dll",
+      "size": 86528,
+      "sha256": "174DB44A067F58561510AF746F3CAEB032037762C57A31C8D9EE32DB25174984",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Rocks.dll",
+      "size": 27648,
+      "sha256": "54AC539FB5DDC8B44C0E9ACD0FCB7324F89D1A072EDF8EBC1B06DD691E3D3927",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "size": 105984,
+      "sha256": "40E49BB314391CD7BDDC2644F8553EEBA92C194B940836B103DF16955C464E0C",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.RuntimeDetour.xml",
+      "size": 9414,
+      "sha256": "54887808960D156550B37D602D08847607AA9E908D039F2765FB0B5E79394AA4",
+      "required": true,
+      "purpose": "BepInEx 核心文档"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.Utils.dll",
+      "size": 187904,
+      "sha256": "9D1495F147AC93C4F81F84538C1A326E8F8A6AEFC78D6289D798F3CE1162C5E9",
+      "required": true,
+      "purpose": "BepInEx 核心依赖"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.Utils.xml",
+      "size": 78973,
+      "sha256": "0577B362023A3432D6E8D7934C5EDDC3E08FDBB19E191AF083E341562C5EDE38",
+      "required": true,
+      "purpose": "BepInEx 核心文档"
+    },
+    {
+      "path": "BepInEx/patchers/BepInEx.IPAHarmonyShimmer.dll",
+      "size": 61952,
+      "sha256": "B4E9C119996F69A7787F99953FF420D1D0C931F7DA9C3AE25DC4AC8DAFC9BCBD",
+      "required": true,
+      "purpose": "IPA 插件 Harmony 兼容层"
+    },
+    {
+      "path": "BepInEx/patchers/BepInEx.IPAVirtualizer.dll",
+      "size": 7168,
+      "sha256": "5F9834BDC50F37025B843A507314DB1E4F48E5760DC17C17697B60708B235B9C",
+      "required": true,
+      "purpose": "IPA 插件虚拟化兼容层"
+    },
+    {
+      "path": "BepInEx/patchers/KK_ExtensibleSaveFormat_Patcher.dll",
+      "size": 26624,
+      "sha256": "E9D8599D052CDDDF1D691C0A78B9E2D949BB7FCE33471109E912D2C8F23F3D6B",
+      "required": true,
+      "purpose": "Extended Save 卡片扩展数据补丁"
+    },
+    {
+      "path": "BepInEx/patchers/KK_MainGameVR_Patcher/native_patcher.dll",
+      "size": 11264,
+      "sha256": "5D1B01F3AC3A315383DC27CD2FA6F770CA4A06C8C24F52BE0048FEF9E6BA0B90",
+      "required": true,
+      "purpose": "KK 主游戏 VR 原生补丁"
+    },
+    {
+      "path": "BepInEx/patchers/KK_MainGameVR_Patcher/PatcherLoader.dll",
+      "size": 8192,
+      "sha256": "BB643EA45FEB657BC2559151BE3DB30EF306D1B071331DB59D7127633ACB6B3C",
+      "required": true,
+      "purpose": "原生补丁加载器"
+    },
+    {
+      "path": "BepInEx/plugins/BepInEx.IPALoader.dll",
+      "size": 17920,
+      "sha256": "D9A0BB0B6BF0F688C7EA26453BF5991FAE4ED3447931BE5B6B7D6B5DC6BD9E10",
+      "required": true,
+      "purpose": "IPA 插件加载器"
+    }
+  ]
+}

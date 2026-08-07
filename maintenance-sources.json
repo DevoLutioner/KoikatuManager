@@ -1,0 +1,30 @@
+{
+  "hfPatchBaseline": {
+    "name": "HF Patch",
+    "version": "4.0",
+    "published": "2026-06-12",
+    "url": "https://github.com/ManlyMarco/KK-HF_Patch/releases/tag/v4.0"
+  },
+  "testedTargets": [
+    { "name": "BepInEx", "localKind": "assembly", "path": "BepInEx/core/BepInEx.dll", "target": "5.4.23.5" },
+    { "name": "KKManager", "localKind": "assembly", "path": "Tools/KKManager/KKManager.exe", "target": "1.11.0.0" },
+    { "name": "Modding API", "localKind": "plugin", "guid": "marco.kkapi", "target": "1.46.1" },
+    { "name": "Sideloader", "localKind": "plugin", "guid": "com.bepis.bepinex.sideloader", "target": "21.1.3" },
+    { "name": "Material Editor", "localKind": "plugin", "guid": "com.deathweasel.bepinex.materialeditor", "target": "4.0.3" },
+    { "name": "Lighting Tweaks", "localKind": "plugin", "guid": "com.deathweasel.bepinex.lightingtweaks", "target": "1.1" },
+    { "name": "Timeline", "localKind": "plugin", "guid": "com.joan6694.illusionplugins.timeline", "target": "1.5.6" },
+    { "name": "NodesConstraints", "localKind": "plugin", "guid": "com.joan6694.illusionplugins.nodesconstraints", "target": "1.6.3" },
+    { "name": "KKUS", "localKind": "plugin", "guid": "com.joan6694.illusionplugins.kkus", "target": "1.15.0.1" },
+    { "name": "VideoExport", "localKind": "plugin", "guid": "com.joan6694.illusionplugins.videoexport", "target": "2.0.3" }
+  ],
+  "officialRepositories": [
+    { "name": "HF Patch", "repo": "ManlyMarco/KK-HF_Patch" },
+    { "name": "BepInEx", "repo": "BepInEx/BepInEx" },
+    { "name": "KKManager", "repo": "IllusionMods/KKManager" },
+    { "name": "BepisPlugins", "repo": "IllusionMods/BepisPlugins" },
+    { "name": "Illusion Modding API", "repo": "IllusionMods/IllusionModdingAPI" },
+    { "name": "KK Plugins", "repo": "IllusionMods/KK_Plugins" },
+    { "name": "Illusion Fixes", "repo": "IllusionMods/IllusionFixes" },
+    { "name": "HSPlugins", "repo": "IllusionMods/HSPlugins" }
+  ]
+}

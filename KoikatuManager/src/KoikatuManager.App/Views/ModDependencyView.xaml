@@ -1,0 +1,444 @@
+﻿<UserControl x:Class="KoikatuManager.App.Views.ModDependencyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="MOD 与场景依赖"
+                       FontSize="28"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="建立本地 GUID 索引、分析场景与人物卡的缺失依赖、复制另一实例的 MOD，并通过固定白名单下载官方发布资产"
+                       Style="{StaticResource MutedText}"
+                       Margin="0,5,0,0"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource PanelCard}"
+                Margin="0,18,0,12"
+                Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Content="扫描 MOD"
+                        Command="{Binding ScanCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        Margin="0,0,8,0" />
+                <Button Grid.Column="1"
+                        Content="刷新索引"
+                        Command="{Binding RefreshCommand}"
+                        Margin="0,0,12,0" />
+                <ProgressBar Grid.Column="2"
+                             Value="{Binding ScanPercent, Mode=OneWay}"
+                             Height="12"
+                             VerticalAlignment="Center"
+                             Foreground="{StaticResource AccentBrush}"
+                             Background="#0A1018" />
+                <Button Grid.Column="3"
+                        Content="打开 KKManager 更新 Modpack"
+                        Command="{Binding LaunchKkManagerCommand}"
+                        Margin="12,0,0,0" />
+                <Grid Grid.Row="1"
+                      Grid.ColumnSpan="4"
+                      Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding AnalysisPath, StringFormat=MOD 分析目录：{0}}"
+                               Style="{StaticResource MutedText}"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center"
+                               ToolTip="{Binding AnalysisPath}" />
+                    <Button Grid.Column="1"
+                            Content="选择目录…"
+                            Command="{Binding SelectAnalysisFolderCommand}"
+                            Margin="10,0,6,0"
+                            Padding="11,6" />
+                    <Button Grid.Column="2"
+                            Content="恢复自动路径"
+                            Command="{Binding ResetAnalysisFolderCommand}"
+                            Margin="0,0,6,0"
+                            Padding="11,6" />
+                    <Button Grid.Column="3"
+                            Content="打开"
+                            Command="{Binding OpenAnalysisFolderCommand}"
+                            Padding="11,6" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="2"
+                    SelectedIndex="{Binding SelectedTabIndex}"
+                    Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    Foreground="{StaticResource TextBrush}">
+            <TabItem Header="本地 MOD 索引">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding PackageQuery, UpdateSourceTrigger=PropertyChanged}"
+                                 Padding="9,6"
+                                 Margin="0,0,8,8"
+                                 ToolTip="按名称、GUID、文件名或路径过滤" />
+                        <Button Grid.Column="1"
+                                Content="筛选"
+                                Command="{Binding FilterPackagesCommand}"
+                                Margin="0,0,10,8" />
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding PackageDisplayText}"
+                                   Style="{StaticResource MutedText}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8" />
+                        <Button Grid.Column="3"
+                                Content="上一页"
+                                Command="{Binding PreviousPackagePageCommand}"
+                                Margin="10,0,6,8" />
+                        <Button Grid.Column="4"
+                                Content="下一页"
+                                Command="{Binding NextPackagePageCommand}"
+                                Margin="0,0,0,8" />
+                        <Button Grid.Column="5"
+                                Content="一键标记 GUID 重复（保留最新）"
+                                Command="{Binding MarkPackageGuidDuplicatesCommand}"
+                                ToolTip="按 GUID 分组，自动勾选旧版本重复包并只保留最新版本；列表同步筛选为重复项"
+                                Margin="10,0,6,8" />
+                        <Button Grid.Column="6"
+                                Content="清除标记"
+                                Command="{Binding ClearPackageGuidDuplicatesCommand}"
+                                ToolTip="清除全部去重标记并恢复完整列表"
+                                Margin="0,0,0,8" />
+                    </Grid>
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Packages}"
+                              SelectedItem="{Binding SelectedPackage}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="False"
+                              EnableRowVirtualization="True"
+                              EnableColumnVirtualization="True"
+                              VirtualizingPanel.IsVirtualizing="True"
+                              VirtualizingPanel.VirtualizationMode="Recycling"
+                              ScrollViewer.CanContentScroll="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="选" Width="42">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsMarked, UpdateSourceTrigger=PropertyChanged}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="状态" Width="90" IsReadOnly="True" Binding="{Binding Status}" />
+                            <DataGridTextColumn Header="类型" Width="65" IsReadOnly="True" Binding="{Binding Kind}" />
+                            <DataGridTextColumn Header="名称" Width="1.1*" IsReadOnly="True" Binding="{Binding Name}" />
+                            <DataGridTextColumn Header="GUID" Width="1.2*" IsReadOnly="True" Binding="{Binding Guid}" />
+                            <DataGridTextColumn Header="版本" Width="90" IsReadOnly="True" Binding="{Binding Version}" />
+                            <DataGridTextColumn Header="文件" Width="1.2*" IsReadOnly="True" Binding="{Binding FileName}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2"
+                                Orientation="Horizontal"
+                                Margin="0,9,0,0">
+                        <Button Content="隔离所选 / 勾选项（损坏 / 冲突）"
+                                Command="{Binding QuarantinePackageCommand}"
+                                Background="#5B2630"
+                                BorderBrush="{StaticResource CriticalBrush}"
+                                ToolTip="无勾选时隔离当前选中的包；有勾选时批量隔离全部勾选项" />
+                        <TextBlock Text="{Binding SelectedPackage.Path}"
+                                   Style="{StaticResource MutedText}"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0,0,0" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="场景缺失依赖">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox ItemsSource="{Binding Scenes}"
+                                  SelectedItem="{Binding SelectedScene}"
+                                  DisplayMemberPath="DisplayName"
+                                  MinWidth="500"
+                                  Margin="0,0,10,0" />
+                        <Button Grid.Column="1"
+                                Content="分析场景依赖"
+                                Command="{Binding AnalyzeSceneCommand}"
+                                Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding SceneSourceText}"
+                                   Style="{StaticResource MutedText}"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center"
+                                   ToolTip="{Binding SceneSourceText}" />
+                        <Button Grid.Column="1"
+                                Content="选择场景目录…"
+                                Command="{Binding SelectSceneFolderCommand}"
+                                Margin="10,0,6,0"
+                                Padding="11,6" />
+                        <Button Grid.Column="2"
+                                Content="选择场景文件…"
+                                Command="{Binding SelectSceneFileCommand}"
+                                Margin="0,0,6,0"
+                                Padding="11,6" />
+                        <Button Grid.Column="3"
+                                Content="恢复内置目录"
+                                Command="{Binding ResetSceneSourceCommand}"
+                                Margin="0,0,6,0"
+                                Padding="11,6" />
+                        <Button Grid.Column="4"
+                                Content="打开"
+                                Command="{Binding OpenSceneSourceCommand}"
+                                Padding="11,6" />
+                    </Grid>
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding SceneSummary}"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,9,0,9"
+                               TextWrapping="Wrap" />
+                    <DataGrid Grid.Row="3"
+                              ItemsSource="{Binding Dependencies}"
+                              SelectedItem="{Binding SelectedDependency}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="状态" Width="110" Binding="{Binding State}" />
+                            <DataGridTextColumn Header="GUID" Width="1.2*" Binding="{Binding Guid}" />
+                            <DataGridTextColumn Header="证据" Width="1.4*" Binding="{Binding Evidence}" />
+                            <DataGridTextColumn Header="建议" Width="1.4*" Binding="{Binding SuggestedAction}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,9,0,0">
+                        <Button Content="从另一实例复制此依赖"
+                                Command="{Binding CopyDependencyCommand}" />
+                        <Button Content="联网搜索此依赖"
+                                Command="{Binding SearchMissingDependencyCommand}"
+                                Style="{StaticResource PrimaryButton}"
+                                Margin="8,0,0,0" />
+                        <Button Content="浏览器搜索 GUID"
+                                Command="{Binding OpenDependencySearchCommand}"
+                                Margin="8,0,0,0" />
+                        <TextBlock Text="缺失或冲突的依赖可一键在白名单中搜索，或打开浏览器搜索该 GUID；大型 Modpack 建议使用 KKManager。"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="人物卡 MOD 依赖">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox ItemsSource="{Binding CardKindOptions}"
+                                  SelectedItem="{Binding SelectedCardKindOption}"
+                                  DisplayMemberPath="Label"
+                                  Width="110"
+                                  Margin="0,0,8,0" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding Cards}"
+                                  SelectedItem="{Binding SelectedCard}"
+                                  DisplayMemberPath="DisplayName"
+                                  MinWidth="420"
+                                  Margin="0,0,10,0" />
+                        <Button Grid.Column="2"
+                                Content="分析人物卡依赖"
+                                Command="{Binding AnalyzeCardCommand}"
+                                Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding CardSourceText}"
+                                   Style="{StaticResource MutedText}"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center"
+                                   ToolTip="{Binding CardSourceText}" />
+                        <Button Grid.Column="1"
+                                Content="选择人物卡目录…"
+                                Command="{Binding SelectCardFolderCommand}"
+                                Margin="10,0,6,0"
+                                Padding="11,6" />
+                        <Button Grid.Column="2"
+                                Content="选择人物卡文件…"
+                                Command="{Binding SelectCardFileCommand}"
+                                Margin="0,0,6,0"
+                                Padding="11,6" />
+                        <Button Grid.Column="3"
+                                Content="恢复内置目录"
+                                Command="{Binding ResetCardSourceCommand}"
+                                Margin="0,0,6,0"
+                                Padding="11,6" />
+                        <Button Grid.Column="4"
+                                Content="打开"
+                                Command="{Binding OpenCardSourceCommand}"
+                                Padding="11,6" />
+                    </Grid>
+                    <Grid Grid.Row="2" Margin="0,9,0,9">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding CardSummary}"
+                                   Style="{StaticResource MutedText}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center" />
+                        <CheckBox Grid.Column="1"
+                                  Content="隐藏可能的基础游戏部件"
+                                  IsChecked="{Binding HideBaseCandidates}"
+                                  VerticalAlignment="Center"
+                                  Margin="12,0,0,0" />
+                    </Grid>
+                    <DataGrid Grid.Row="3"
+                              ItemsSource="{Binding CardDependencies}"
+                              SelectedItem="{Binding SelectedCardDependency}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="状态" Width="110" Binding="{Binding State}" />
+                            <DataGridTextColumn Header="标识" Width="1.2*" Binding="{Binding Guid}" />
+                            <DataGridTextColumn Header="类型" Width="120" Binding="{Binding BaseTag}" />
+                            <DataGridTextColumn Header="证据" Width="1.4*" Binding="{Binding Evidence}" />
+                            <DataGridTextColumn Header="建议" Width="1.4*" Binding="{Binding SuggestedAction}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,9,0,0">
+                        <Button Content="从另一实例复制此依赖"
+                                Command="{Binding CopyCardDependencyCommand}" />
+                        <Button Content="联网搜索此依赖"
+                                Command="{Binding SearchCardDependencyCommand}"
+                                Style="{StaticResource PrimaryButton}"
+                                Margin="8,0,0,0" />
+                        <Button Content="浏览器搜索 GUID"
+                                Command="{Binding OpenCardDependencySearchCommand}"
+                                Margin="8,0,0,0" />
+                        <TextBlock Text="人物卡末尾直接引用的部件与插件标识；缺失项可一键搜索。"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="官方白名单联网">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding OnlineQuery, UpdateSourceTrigger=PropertyChanged}"
+                                 Padding="10,8"
+                                 VerticalContentAlignment="Center"
+                                 Margin="0,0,10,0"
+                                 ToolTip="输入插件名、仓库名或发布资产名，至少两个字符" />
+                        <Button Grid.Column="1"
+                                Content="搜索官方发布"
+                                Command="{Binding OnlineSearchCommand}"
+                                Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding OnlineMods}"
+                              SelectedItem="{Binding SelectedOnlineMod}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              Margin="0,10,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="仓库" Width="1*" Binding="{Binding Repository}" />
+                            <DataGridTextColumn Header="发布" Width="1.2*" Binding="{Binding Name}" />
+                            <DataGridTextColumn Header="版本" Width="100" Binding="{Binding Version}" />
+                            <DataGridTextColumn Header="资产" Width="1.4*" Binding="{Binding Asset}" />
+                            <DataGridTextColumn Header="大小" Width="90" Binding="{Binding Size}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <Button Content="查看发布页"
+                                Command="{Binding OpenReleaseCommand}"
+                                Margin="0,0,8,0" />
+                        <Button Content="下载、校验并受控安装"
+                                Command="{Binding DownloadInstallCommand}"
+                                Style="{StaticResource PrimaryButton}" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <TextBlock Grid.Row="3"
+                   Text="{Binding StatusText}"
+                   Foreground="{StaticResource SuccessBrush}"
+                   Margin="0,10,0,0"
+                   TextWrapping="Wrap" />
+    </Grid>
+</UserControl>

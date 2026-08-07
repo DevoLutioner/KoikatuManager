@@ -1,0 +1,232 @@
+﻿<UserControl x:Class="KoikatuManager.App.Views.StudioRescueView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="1180">
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="工作室急救"
+                               FontSize="26"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="在危险载入前保存独立检查点，并记录心跳、重复异常和未正常结束的会话。"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,6,0,0"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="刷新状态"
+                        Command="{Binding RefreshCommand}"
+                        VerticalAlignment="Center" />
+            </Grid>
+
+            <Border Style="{StaticResource PanelCard}"
+                    BorderBrush="{StaticResource AccentBrush}"
+                    Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{Binding ProtectionTitle}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding ProtectionDetail}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,7,0,0"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1"
+                               Text="公开版 3.7.0"
+                               Foreground="{StaticResource AccentBrush}"
+                               FontWeight="Bold"
+                               VerticalAlignment="Top" />
+                </Grid>
+            </Border>
+
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource PanelCard}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding AutosaveTitle}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding AutosaveDetail}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,7,0,14"
+                                   TextWrapping="Wrap" />
+                        <Button Content="受控启用 Autosave"
+                                Command="{Binding EnableAutosaveCommand}"
+                                Style="{StaticResource PrimaryButton}"
+                                HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource PanelCard}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding BridgeTitle}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding BridgeDetail}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,7,0,14"
+                                   TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{Binding BridgeActionText}"
+                                    Command="{Binding InstallBridgeCommand}"
+                                    Margin="0,0,9,0" />
+                            <Button Content="立即检查点"
+                                    Command="{Binding CreateCheckpointCommand}"
+                                    Style="{StaticResource PrimaryButton}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource PanelCard}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding CheckpointTitle}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding CheckpointDetail}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,7,0,14"
+                                   TextWrapping="Wrap" />
+                        <Button Content="打开恢复仓库"
+                                Command="{Binding OpenRecoveryFolderCommand}"
+                                HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource PanelCard}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding IncidentTitle}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding IncidentDetail}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,7,0,10"
+                                   TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="打开事故证据目录"
+                                    Command="{Binding OpenIncidentFolderCommand}"
+                                    Margin="0,0,9,0" />
+                            <Button Content="我已检查并确认"
+                                    Command="{Binding AcknowledgeIncidentCommand}"
+                                    Style="{StaticResource PrimaryButton}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource PanelCard}"
+                    BorderBrush="{StaticResource AccentBrush}"
+                    Margin="0,0,0,14">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{Binding DataContext.AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}, StringFormat={}{0} AI 事故分析}"
+                                       FontSize="18"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding AiAvailabilityText}"
+                                       Style="{StaticResource MutedText}"
+                                       Margin="0,6,0,0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <Button Content="分析最近事故"
+                                    Command="{Binding AnalyzeIncidentCommand}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Margin="0,0,9,0" />
+                            <Button Content="打开 AI 报告"
+                                    Command="{Binding OpenAiReportCommand}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="{Binding AiSummary}"
+                               Margin="0,14,0,0"
+                               TextWrapping="Wrap"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding AiCauseText}"
+                               Foreground="{StaticResource WarningBrush}"
+                               Margin="0,9,0,0"
+                               TextWrapping="Wrap" />
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="14" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0"
+                                Background="{StaticResource PanelAltBrush}"
+                                CornerRadius="8"
+                                Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="证据与判断"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding AiFindingsText}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0,8,0,0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2"
+                                Background="{StaticResource PanelAltBrush}"
+                                CornerRadius="8"
+                                Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="建议操作"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding AiActionsText}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0,8,0,0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="{Binding AiDisclaimer}"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,12,0,0"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource PanelCard}">
+                <StackPanel>
+                    <TextBlock Text="保护原则"
+                               FontSize="16"
+                               FontWeight="SemiBold" />
+                    <TextBlock Margin="0,8,0,0"
+                               Style="{StaticResource MutedText}"
+                               TextWrapping="Wrap"
+                               Text="完全卡死后无法安全调用 Unity 保存，因此急救桥接会在角色替换、场景载入和导入开始前建立检查点。检查点永不覆盖原场景；所有配置修复继续经过备份、哈希和回滚。" />
+                    <TextBlock Text="{Binding StatusText}"
+                               Foreground="{StaticResource AccentBrush}"
+                               Margin="0,10,0,0"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

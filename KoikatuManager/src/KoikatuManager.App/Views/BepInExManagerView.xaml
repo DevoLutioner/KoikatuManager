@@ -1,0 +1,167 @@
+<UserControl x:Class="KoikatuManager.App.Views.BepInExManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Microsoft YaHei UI"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,8,24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="BepInEx 环境"
+                               FontSize="28"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="检测并一键安装/修复 Koikatu 完整 BepInEx 环境（官方核心 + IPA 兼容层 + KK 专用 patcher），所有改动可回滚。"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,5,0,0"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="重新检测"
+                        Command="{Binding RefreshCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        VerticalAlignment="Center" />
+            </Grid>
+
+            <Grid Margin="0,18,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource PanelCard}"
+                        Padding="14">
+                    <StackPanel>
+                        <TextBlock Text="当前实例环境"
+                                   Style="{StaticResource MutedText}" />
+                        <TextBlock Text="{Binding HealthTitle}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding HealthDetail}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,8,0,0"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2"
+                        Style="{StaticResource PanelCard}"
+                        Padding="14">
+                    <StackPanel>
+                        <TextBlock Text="内置安装套件"
+                                   Style="{StaticResource MutedText}" />
+                        <TextBlock Text="{Binding KitTitle}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding KitDetail}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,8,0,0"
+                                   TextWrapping="Wrap" />
+                        <Button Content="打开套件目录"
+                                Command="{Binding OpenKitFolderCommand}"
+                                HorizontalAlignment="Left"
+                                Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="4"
+                        Style="{StaticResource PanelCard}"
+                        Padding="14">
+                    <StackPanel>
+                        <TextBlock Text="安装计划"
+                                   Style="{StaticResource MutedText}" />
+                        <TextBlock Text="{Binding InstallSummary}"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Margin="0,6,0,0"
+                                   TextWrapping="Wrap" />
+                        <Button Content="安装 / 修复 BepInEx"
+                                Command="{Binding InstallCommand}"
+                                Style="{StaticResource PrimaryButton}"
+                                HorizontalAlignment="Left"
+                                Margin="0,12,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource PanelCard}"
+                    Margin="0,0,0,12"
+                    Padding="14">
+                <StackPanel>
+                    <TextBlock Text="环境组件"
+                               FontSize="16"
+                               FontWeight="SemiBold" />
+                    <ItemsControl ItemsSource="{Binding Components}"
+                                  Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="180" />
+                                        <ColumnDefinition Width="64" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding State}"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Present}" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Detail}"
+                                               Style="{StaticResource MutedText}"
+                                               TextWrapping="Wrap"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource PanelCard}"
+                    Margin="0,0,0,12"
+                    Padding="14">
+                <StackPanel>
+                    <TextBlock Text="检测到的问题"
+                               FontSize="16"
+                               FontWeight="SemiBold" />
+                    <ItemsControl ItemsSource="{Binding Issues}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}"
+                                           Style="{StaticResource MutedText}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,5,0,0" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding IssuesEmptyText}"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,5,0,0" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding StatusText}"
+                       Style="{StaticResource MutedText}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

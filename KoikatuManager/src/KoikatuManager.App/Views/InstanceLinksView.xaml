@@ -1,0 +1,151 @@
+<UserControl x:Class="KoikatuManager.App.Views.InstanceLinksView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="实例数据共享"
+                           FontSize="28"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="自动识别 UserData 中已有的 Junction/符号链接；可勾选内置目录，也可添加任意安全的 UserData 相对目录。原数据先备份后链接，全部可逆。"
+                           Style="{StaticResource MutedText}"
+                           Margin="0,5,0,0"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <Button Content="刷新"
+                        Command="{Binding RefreshCommand}"
+                        Margin="0,0,9,0" />
+                <Button Content="同步已勾选目录"
+                        Command="{Binding SyncCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        Margin="0,0,9,0" />
+                <Button Content="恢复管理器创建的链接"
+                        Command="{Binding RestoreCommand}"
+                        Background="#5B2630"
+                        BorderBrush="{StaticResource CriticalBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource PanelCard}"
+                Padding="0"
+                Margin="0,16,0,10">
+            <DataGrid ItemsSource="{Binding Rows}"
+                      SelectedItem="{Binding SelectedRow}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      Height="142"
+                      BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="实例" Width="90" Binding="{Binding InstanceLabel}" />
+                    <DataGridTextColumn Header="实例根目录" Width="1.7*" Binding="{Binding InstanceRoot}" />
+                    <DataGridTextColumn Header="已链接/总数" Width="100" Binding="{Binding LinkedText}" />
+                    <DataGridTextColumn Header="数据量" Width="1.2*" Binding="{Binding DataCountText}" />
+                    <DataGridTextColumn Header="原数据备份" Width="95" Binding="{Binding BackupText}" />
+                    <DataGridTextColumn Header="摘要" Width="1.5*" Binding="{Binding Summary}" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource PanelCard}"
+                Padding="0"
+                Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Margin="12,9,12,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="目录明细"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="（已发现的现有链接会自动列出）"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="8,0,0,0"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Content="添加自定义目录"
+                                Command="{Binding AddCustomDirectoryCommand}"
+                                Padding="10,5"
+                                Margin="0,0,8,0" />
+                        <Button Content="移除自定义标记"
+                                Command="{Binding RemoveCustomDirectoryCommand}"
+                                Padding="10,5" />
+                    </StackPanel>
+                </Grid>
+                <DataGrid Grid.Row="1"
+                          ItemsSource="{Binding LinkItems}"
+                          SelectedItem="{Binding SelectedLinkItem}"
+                          AutoGenerateColumns="False"
+                          BorderThickness="0"
+                          CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Header="同步"
+                                                Width="58"
+                                                Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <DataGridTextColumn Header="来源" Width="72" IsReadOnly="True" Binding="{Binding KindText}" />
+                        <DataGridTextColumn Header="UserData 相对目录" Width="150" IsReadOnly="True" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="状态" Width="1.5*" IsReadOnly="True" Binding="{Binding StateText}" />
+                        <DataGridTextColumn Header="真实链接目标" Width="1.8*" IsReadOnly="True" Binding="{Binding TargetPath}" />
+                        <DataGridTextColumn Header="原数据备份" Width="1.2*" IsReadOnly="True" Binding="{Binding BackupText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="共享源实例："
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0" />
+            <ComboBox Grid.Column="1"
+                      ItemsSource="{Binding SharedOptions}"
+                      SelectedItem="{Binding SelectedSharedOption}"
+                      DisplayMemberPath="Label"
+                      VerticalAlignment="Center" />
+            <Button Grid.Column="2"
+                    Content="打开所选备份"
+                    Command="{Binding OpenBackupCommand}"
+                    Margin="12,0,0,0"
+                    Padding="11,6"
+                    VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1"
+                       Grid.ColumnSpan="4"
+                       Text="{Binding StatusText}"
+                       Style="{StaticResource MutedText}"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,0"
+                       ToolTip="{Binding StatusText}" />
+        </Grid>
+    </Grid>
+</UserControl>

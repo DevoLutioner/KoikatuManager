@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>KoikatuManager.Tests</AssemblyName>
+    <RootNamespace>KoikatuManager.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KoikatuManager.Core\KoikatuManager.Core.csproj" />
+    <ProjectReference Include="..\..\src\KoikatuManager.Infrastructure\KoikatuManager.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\KoikatuManager.Modules\KoikatuManager.Modules.csproj" />
+    <ProjectReference Include="..\..\src\KoikatuManager.App\KoikatuManager.App.csproj" />
+  </ItemGroup>
+</Project>

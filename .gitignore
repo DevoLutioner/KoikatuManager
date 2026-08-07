@@ -1,0 +1,9 @@
+.scratch/
+**/bin/
+**/obj/
+dist/
+*.user
+*.suo
+*.tmp
+*.log
+*.dmp
