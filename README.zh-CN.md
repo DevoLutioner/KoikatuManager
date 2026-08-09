@@ -24,10 +24,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Build-KoikatuManager.ps1
 
 默认输出：
 
-- `dist\KoikatuManager-3.8.0-win-x64\`
-- `dist\KoikatuManager-3.8.0-win-x64.zip`
-- `dist\KoikatuManager-3.8.0-win-x64.zip.sha256`
-- `dist\KoikatuManager-3.8.0-source.zip`
+- `dist\KoikatuManager-3.8.1-win-x64\`
+- `dist\KoikatuManager-3.8.1-win-x64.zip`
+- `dist\KoikatuManager-3.8.1-win-x64.zip.sha256`
+- `dist\KoikatuManager-3.8.1-source.zip`
 
 重复构建时使用 `-Force` 替换已有产物。发布目录和源代码包均经过
 `Test-PublicRelease.ps1` 的路径、数据文件、开发标识与归档一致性检查。
@@ -36,17 +36,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Build-KoikatuManager.ps1
 
 ```text
 KoikatuManager\           工作源码仓库
-FleshPhysicsController\   躯体肉感物理控制器插件（独立工程：源码/构建/发行包/交接文档）
+FleshPhysicsController\   Soma Dynamics 插件（保留兼容目录名；独立源码/构建/发行工程）
 releases\                 历史发布目录与 ZIP；最新 3.8 产物在 dist\
 Build-KoikatuManager.ps1  管理器构建脚本（输出到 dist\）
 Test-PublicRelease.ps1    公开发布审计
 其余 .ps1                 实例启动 / 自动修复 / 数据同步等维护脚本
 ```
 
-## 插件工程（FleshPhysicsController）
+## Soma Dynamics 插件工程
 
-躯体肉感物理控制器（原 Thigh Physics Controller）已独立为
-`FleshPhysicsController\`，构建与打包：
+全身体肉感物理管理器 Soma Dynamics（原 Thigh Physics Controller）已独立为
+`FleshPhysicsController\`；目录名为兼容现有开发路径而保留。构建与打包：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\FleshPhysicsController\tools\Build-ThighPhysicsController.ps1

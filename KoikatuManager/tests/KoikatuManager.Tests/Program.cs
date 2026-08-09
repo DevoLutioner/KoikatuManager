@@ -1114,6 +1114,15 @@ internal static class Program
                 "StaticResource ErrorBrush",
                 StringComparison.Ordinal),
             "Runtime monitor incident alert uses an application-defined brush and cannot crash on page rendering.");
+        Assert(
+            runtimeXaml.Contains("Text=\"形体物理联动\"", StringComparison.Ordinal) &&
+            runtimeXaml.Contains(
+                "Command=\"{Binding OpenPhysicsLogCommand}\"",
+                StringComparison.Ordinal) &&
+            runtimeXaml.Contains(
+                "Text=\"{Binding PhysicsConflictText}\"",
+                StringComparison.Ordinal),
+            "Runtime monitor exposes Soma/MMD status, recent logs and BPC conflict diagnostics.");
 
         var rescueViewPath = Path.Combine(
             directory.FullName,
@@ -2570,6 +2579,75 @@ internal static class Program
             "Runtime monitor resolves an active ReShade preset, including a zero-effect safe-load preset.");
         Assert(!string.IsNullOrWhiteSpace(snapshot.Scene.Activity),
             "Runtime monitor returns a clearly classified scene observation.");
+        Assert(snapshot.Physics is not null,
+            "Runtime monitor includes the physics-plugin integration snapshot.");
+
+        var physicsRoot = Path.Combine(
+            Path.GetTempPath(),
+            "KoikatuManager.PhysicsIntegrationTests",
+            Guid.NewGuid().ToString("N"));
+        try
+        {
+            var pluginRoot = Path.Combine(physicsRoot, "BepInEx", "plugins");
+            Directory.CreateDirectory(Path.Combine(pluginRoot, "ThighPhysicsController"));
+            Directory.CreateDirectory(Path.Combine(pluginRoot, "MmdDynamicBoneStabilizer"));
+            Directory.CreateDirectory(Path.Combine(pluginRoot, "BreastPhysicsController"));
+            File.WriteAllBytes(
+                Path.Combine(pluginRoot, "ThighPhysicsController", "ThighPhysicsController.dll"),
+                new byte[] { 1, 2, 3 });
+            File.WriteAllBytes(
+                Path.Combine(pluginRoot, "MmdDynamicBoneStabilizer", "MmdDynamicBoneStabilizer.dll"),
+                new byte[] { 4, 5, 6 });
+            var conflictingBpc = Path.Combine(
+                pluginRoot,
+                "BreastPhysicsController",
+                "BreastPhysicsController.dll");
+            File.WriteAllBytes(conflictingBpc, new byte[] { 7, 8, 9 });
+            var physicsLog = string.Join('\n', new[]
+            {
+                "[Info : BepInEx] Loading [Soma Dynamics 1.0.0.0]",
+                "[Info : Soma Dynamics] Soma Dynamics initialized (autoApply=True)",
+                "[Info : Unity Log] FPC_PRESET_APPLY level=Medium scope=WholeBody modes=Preserved",
+                "[Info : BepInEx] Loading [MMD DynamicBone Stabilizer 1.1.0]",
+                "[Info : MMD DynamicBone Stabilizer] MMD DynamicBone stabilization active for Test: hair/clothes=8, ver02=3, unityCloth=1, skirtChains=2, skirtSpheres=4, motionAnchors=3."
+            });
+            var physics = PhysicsIntegrationInspector.Capture(
+                physicsRoot,
+                physicsLog,
+                processRunning: true,
+                Path.Combine(physicsRoot, "BepInEx", "LogOutput.log"));
+            Assert(physics.SomaDynamics.IsEnabled && physics.SomaDynamics.IsLoaded &&
+                   physics.SomaDynamics.IsActive,
+                "Physics integration identifies an active Soma Dynamics session.");
+            Assert(physics.MmdDynamicBoneStabilizer.IsEnabled &&
+                   physics.MmdDynamicBoneStabilizer.IsLoaded &&
+                   physics.MmdDynamicBoneStabilizer.IsActive,
+                "Physics integration identifies active MMD stabilization.");
+            Assert(physics.ActiveLegacyConflicts.SequenceEqual(
+                    new[] { "BreastPhysicsController" }),
+                "Physics integration reports only active legacy BPC DLL conflicts.");
+            Assert(physics.RecentEvents.Any(line => line.Contains("FPC_PRESET_APPLY")) &&
+                   physics.RecentEvents.Any(line => line.Contains("skirtChains=2")),
+                "Physics integration exposes compact recent Soma and MMD events.");
+
+            File.Move(conflictingBpc, Path.ChangeExtension(conflictingBpc, ".disabled"));
+            var paused = PhysicsIntegrationInspector.Capture(
+                physicsRoot,
+                physicsLog + "\n[Info : MMD DynamicBone Stabilizer] " +
+                "MMD DynamicBone stabilization paused for Test.",
+                processRunning: true,
+                null);
+            Assert(paused.ActiveLegacyConflicts.Count == 0 &&
+                   !paused.MmdDynamicBoneStabilizer.IsActive,
+                "Disabled BPC files do not conflict and a later pause clears MMD active state.");
+        }
+        finally
+        {
+            if (Directory.Exists(physicsRoot))
+            {
+                Directory.Delete(physicsRoot, recursive: true);
+            }
+        }
 
         var runningStudios = Process.GetProcessesByName("CharaStudio");
         try

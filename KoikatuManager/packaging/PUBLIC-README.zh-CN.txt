@@ -1,4 +1,4 @@
-﻿Koikatu 一站式管理器 3.8.0 · Windows x64 公开版
+﻿Koikatu 一站式管理器 3.8.1 · Windows x64 公开版
 
 1. 无需另装 .NET。解压到一个全新文件夹后运行 KoikatuManager.exe。
 2. 不要只复制 EXE；Tools 目录包含固定后端和游戏内桥接组件。
@@ -22,6 +22,7 @@
 20. “BepInEx 环境”页面可检测完整安装状态，并用内置离线套件一键安装/修复 Koikatu 的 BepInEx（含 IPA 兼容层与 KK patcher），操作可回滚。
 21. “关于”页面提供作者主页、项目仓库、相关脚本推荐，并在启动后自动检查 GitHub Releases 更新。
 22. 更新检查只请求公开 GitHub API，不上传游戏路径、配置、角色卡或日志；网络失败不影响管理器使用。
+23. “实时监控”的形体物理联动卡会扫描本机插件目录与 BepInEx 日志，显示 Soma/MMD 状态并提示旧 BPC 冲突；日志不会上传。
 
 系统要求：Windows 10/11 x64。
 

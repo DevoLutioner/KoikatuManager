@@ -18,7 +18,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$version = '3.8.0'
+$version = '3.8.1'
 $runtime = 'win-x64'
 $solutionRoot = Join-Path $PSScriptRoot 'KoikatuManager'
 $solution = Join-Path $solutionRoot 'KoikatuManager.sln'

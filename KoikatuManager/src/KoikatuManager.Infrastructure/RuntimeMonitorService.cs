@@ -121,16 +121,22 @@ public sealed class RuntimeMonitorService(IGameInstanceService instances) : IRun
         var scene = CaptureScene(descriptor, process, logText, cancellationToken);
         var reshade = CaptureReShade(descriptor);
         var renderHealth = CaptureRenderHealth(logText, process, systemMemory);
+        var physics = PhysicsIntegrationInspector.Capture(
+            descriptor.RootPath,
+            logText,
+            process is not null,
+            GetNewestLogPath(descriptor));
 
         return new RuntimeSnapshot(
-            1,
+            2,
             instance,
             DateTimeOffset.Now,
             process,
             systemMemory,
             scene,
             reshade,
-            renderHealth);
+            renderHealth,
+            physics);
     }
 
     private RuntimeProcessSnapshot? CaptureProcess(GameInstanceDescriptor descriptor)
@@ -510,6 +516,14 @@ public sealed class RuntimeMonitorService(IGameInstanceService instances) : IRun
 
         return builder.ToString();
     }
+
+    private static string? GetNewestLogPath(GameInstanceDescriptor descriptor) =>
+        descriptor.LogPaths
+            .Select(path => new FileInfo(path))
+            .Where(file => file.Exists)
+            .OrderByDescending(file => file.LastWriteTimeUtc)
+            .Select(file => file.FullName)
+            .FirstOrDefault();
 
     private static bool ContainsAny(string value, params string[] needles) =>
         needles.Any(needle => value.Contains(needle, StringComparison.OrdinalIgnoreCase));

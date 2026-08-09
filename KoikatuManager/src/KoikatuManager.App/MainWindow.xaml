@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:KoikatuManager.App.ViewModels"
         xmlns:views="clr-namespace:KoikatuManager.App.Views"
-        Title="Koikatu 一站式管理器 3.8.0"
+        Title="Koikatu 一站式管理器 3.8.1"
         Icon="Assets/KoikatuManager.ico"
         Background="{StaticResource WindowBrush}"
         Width="1380"

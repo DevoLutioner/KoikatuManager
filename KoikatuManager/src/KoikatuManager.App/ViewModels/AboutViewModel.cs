@@ -64,10 +64,16 @@ public sealed class AboutViewModel : ObservableObject
         Recommendations = new ObservableCollection<RecommendedProjectViewModel>
         {
             new(
-                "Flesh Physics Controller",
-                "躯体物理插件",
-                "为大腿、手臂与腹部加入更自然的肉感弹簧与链式物理。",
-                "https://github.com/DevoLutioner/FleshPhysicsController",
+                "Soma Dynamics",
+                "全身体形动力学",
+                "统一管理大腿、手臂、腹部、胸部与臀部物理，并保留碰撞安全保护。",
+                "https://github.com/DevoLutioner/SomaDynamics",
+                dialogs),
+            new(
+                "MMD DynamicBone Stabilizer",
+                "MMD 物理防抖",
+                "自动稳定 MMD 中的头发、衣摆、Unity Cloth 与 KKPE 裙骨碰撞。",
+                "https://github.com/DevoLutioner/MmdDynamicBoneStabilizer",
                 dialogs),
             new(
                 "Koikatu Maker Fullscreen Cam",

@@ -11,6 +11,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <Grid>
@@ -22,7 +23,7 @@
                     <TextBlock Text="实时监控"
                                FontSize="28"
                                FontWeight="SemiBold" />
-                    <TextBlock Text="每两秒采样进程、场景、ReShade 与渲染日志；安装内置桥接后可获得游戏内对象、材质和纹理统计"
+                    <TextBlock Text="每两秒采样进程、场景、形体物理插件、ReShade 与渲染日志；安装内置桥接后可获得游戏内对象、材质和纹理统计"
                                Style="{StaticResource MutedText}"
                                Margin="0,5,0,0"
                                TextWrapping="Wrap" />
@@ -260,7 +261,103 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Row="5" Style="{StaticResource PanelCard}">
+            <Border Grid.Row="5"
+                    Style="{StaticResource PanelCard}"
+                    Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="形体物理联动"
+                                       FontSize="16"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding PhysicsOverallText}"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,7,0,0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Margin="20,0,0,0">
+                            <Button Content="打开插件日志"
+                                    Command="{Binding OpenPhysicsLogCommand}"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Soma 发布页"
+                                    Command="{Binding OpenSomaReleaseCommand}"
+                                    Margin="0,0,8,0" />
+                            <Button Content="MMD 防抖发布页"
+                                    Command="{Binding OpenMmdStabilizerReleaseCommand}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Background="#101B28"
+                                BorderBrush="#263A4E"
+                                BorderThickness="1"
+                                CornerRadius="7"
+                                Padding="12"
+                                Margin="0,0,6,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding SomaStatusText}"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding SomaDetailText}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0,7,0,0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1"
+                                Background="#101B28"
+                                BorderBrush="#263A4E"
+                                BorderThickness="1"
+                                CornerRadius="7"
+                                Padding="12"
+                                Margin="6,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding MmdStabilizerStatusText}"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding MmdStabilizerDetailText}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0,7,0,0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="{Binding PhysicsConflictText}"
+                               Foreground="{StaticResource WarningBrush}"
+                               FontWeight="SemiBold"
+                               Margin="0,12,0,0"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="最近插件事件"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,11,0,0" />
+                    <TextBlock Text="{Binding PhysicsRecentEventsText}"
+                               FontFamily="Consolas"
+                               FontSize="11"
+                               Margin="0,6,0,0"
+                               TextWrapping="Wrap"
+                               LineHeight="18" />
+                    <TextBlock Text="{Binding PhysicsLogPathText}"
+                               Style="{StaticResource MutedText}"
+                               FontFamily="Consolas"
+                               FontSize="10"
+                               Margin="0,8,0,0"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="6" Style="{StaticResource PanelCard}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

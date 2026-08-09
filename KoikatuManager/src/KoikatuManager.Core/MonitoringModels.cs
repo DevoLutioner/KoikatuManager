@@ -44,6 +44,27 @@ public sealed record RenderHealthSnapshot(
     int OutOfMemoryEvents,
     string Summary);
 
+public sealed record PhysicsPluginObservation(
+    string Id,
+    string DisplayName,
+    bool IsInstalled,
+    bool IsEnabled,
+    string? Version,
+    bool IsLoaded,
+    bool IsActive,
+    int ErrorCount,
+    string State,
+    string Detail,
+    string? Path);
+
+public sealed record PhysicsIntegrationSnapshot(
+    PhysicsPluginObservation SomaDynamics,
+    PhysicsPluginObservation MmdDynamicBoneStabilizer,
+    IReadOnlyList<string> ActiveLegacyConflicts,
+    string OverallStatus,
+    string? LogPath,
+    IReadOnlyList<string> RecentEvents);
+
 public sealed record RuntimeSnapshot(
     int SchemaVersion,
     GameInstanceId Instance,
@@ -52,7 +73,8 @@ public sealed record RuntimeSnapshot(
     SystemMemorySnapshot SystemMemory,
     SceneObservation Scene,
     ReShadeObservation ReShade,
-    RenderHealthSnapshot RenderHealth);
+    RenderHealthSnapshot RenderHealth,
+    PhysicsIntegrationSnapshot? Physics = null);
 
 public sealed record WorkingSetTrimResult(
     int ProcessId,
