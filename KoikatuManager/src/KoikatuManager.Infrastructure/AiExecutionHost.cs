@@ -602,7 +602,7 @@ public static class AiExecutionHost
         using var client = new HttpClient { Timeout = timeout };
         client.DefaultRequestHeaders.Authorization =
             new AuthenticationHeaderValue("Bearer", options.DeepSeekApiKey.Trim());
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("KoikatuManager/3.7.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("KoikatuManager/3.8.0");
         using var httpRequest = new HttpRequestMessage(
             HttpMethod.Post,
             "https://api.deepseek.com/chat/completions")

@@ -396,7 +396,7 @@ public sealed class OfficialModSourceService(
             Timeout = TimeSpan.FromMinutes(20)
         };
         client.DefaultRequestHeaders.UserAgent.Add(
-            new ProductInfoHeaderValue("KoikatuManager", "3.7.0"));
+            new ProductInfoHeaderValue("KoikatuManager", "3.8.0"));
         client.DefaultRequestHeaders.Accept.Add(
             new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         return client;

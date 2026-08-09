@@ -18,7 +18,7 @@
                 <TextBlock Style="{StaticResource MutedText}"
                            Margin="0,5,0,0">
                     <Run Text="本地规则归并 → 脱敏预览 → " />
-                    <Run Text="{Binding DataContext.AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                    <Run Text="{Binding DataContext.AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay}" />
                     <Run Text=" AI 分析 → 可回滚修复计划" />
                 </TextBlock>
             </StackPanel>

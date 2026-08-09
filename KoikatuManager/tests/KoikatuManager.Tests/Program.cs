@@ -97,6 +97,14 @@ internal static class Program
             {
                 return await CreateRescueCheckpointAsync();
             }
+            if (args.Contains("--about-contract", StringComparer.OrdinalIgnoreCase))
+            {
+                TestXamlBindingContracts();
+                TestXamlRuntimeSmoke();
+                await TestApplicationUpdateServiceAsync();
+                Console.WriteLine($"PASS: {_passed} About/update contract tests");
+                return 0;
+            }
 
             TestModuleCatalog();
             TestGuidVersionDedupe();
@@ -117,6 +125,7 @@ internal static class Program
             await TestPortableInstanceConfigurationAsync();
             await TestCustomInstancesAndContentPathsAsync();
             await TestReShadeCatalogAsync();
+            await TestApplicationUpdateServiceAsync();
             await TestPluginUpdateWorkflowAsync();
             await TestResourceProviderAsync();
             await TestRuntimeMonitorAsync();
@@ -1084,6 +1093,11 @@ internal static class Program
                 "SelectedItem=\"{Binding SelectedAiHistory}\"",
                 StringComparison.Ordinal),
             "Plugin UI exposes release lookup, persistent AI history, reversible replacement and controlled Codex analysis.");
+        Assert(
+            pluginXaml.Contains(
+                "AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay",
+                StringComparison.Ordinal),
+            "Plugin UI treats the read-only AI backend label as a one-way display binding.");
 
         var runtimeViewPath = Path.Combine(
             directory.FullName,
@@ -1192,6 +1206,31 @@ internal static class Program
                 "<views:InstanceLinksView />",
                 StringComparison.Ordinal),
             "Main window registers the InstanceLinks page template so navigation renders the sharing UI instead of a raw type name.");
+
+        var aboutViewPath = Path.Combine(
+            directory.FullName,
+            "src",
+            "KoikatuManager.App",
+            "Views",
+            "AboutView.xaml");
+        var aboutXaml = File.ReadAllText(aboutViewPath);
+        Assert(
+            mainWindowXaml.Contains(
+                "DataType=\"{x:Type vm:AboutViewModel}\"",
+                StringComparison.Ordinal) &&
+            mainWindowXaml.Contains(
+                "<views:AboutView />",
+                StringComparison.Ordinal) &&
+            aboutXaml.Contains(
+                "Command=\"{Binding CheckForUpdatesCommand}\"",
+                StringComparison.Ordinal) &&
+            aboutXaml.Contains(
+                "ItemsSource=\"{Binding Recommendations}\"",
+                StringComparison.Ordinal) &&
+            aboutXaml.Contains(
+                "不会上传游戏路径、配置、角色卡或日志",
+                StringComparison.Ordinal),
+            "About UI exposes author links, privacy-safe update checks and trusted project recommendations.");
     }
 
     private static void TestConcurrentLaunchContracts()
@@ -1461,6 +1500,14 @@ internal static class Program
                 var application = new KoikatuManager.App.App();
                 application.InitializeComponent();
                 var availableSize = new System.Windows.Size(1600, 1000);
+                var settings = new SettingsStore(Path.Combine(
+                    Path.GetTempPath(),
+                    "KoikatuManagerTests",
+                    Guid.NewGuid().ToString("N"),
+                    "settings.json"));
+                var aiBackend = new KoikatuManager.App.ViewModels.AiBackendSettingsViewModel(
+                    settings,
+                    new AiBackendOptionsProvider());
 
                 var runtime =
                     new KoikatuManager.App.Views.RuntimeMonitorView();
@@ -1481,10 +1528,30 @@ internal static class Program
                     new KoikatuManager.App.Views.BepInExManagerView();
                 bepinEx.Measure(availableSize);
                 bepinEx.Arrange(new System.Windows.Rect(availableSize));
+                var about =
+                    new KoikatuManager.App.Views.AboutView();
+                about.Measure(availableSize);
+                about.Arrange(new System.Windows.Rect(availableSize));
+                var plugin =
+                    new KoikatuManager.App.Views.PluginManagerView();
+                var bindingWindow = new System.Windows.Window
+                {
+                    DataContext = new AiBackendBindingHost(aiBackend),
+                    Content = plugin,
+                    Width = 1600,
+                    Height = 1000,
+                    ShowInTaskbar = false,
+                    WindowStyle = System.Windows.WindowStyle.None
+                };
+                bindingWindow.Show();
+                bindingWindow.UpdateLayout();
+                bindingWindow.Close();
                 rendered = runtime.IsMeasureValid &&
                            rescue.IsMeasureValid &&
                            instanceLinks.IsMeasureValid &&
-                           bepinEx.IsMeasureValid;
+                           bepinEx.IsMeasureValid &&
+                           about.IsMeasureValid &&
+                           plugin.IsMeasureValid;
             }
             catch (Exception exception)
             {
@@ -1504,7 +1571,7 @@ internal static class Program
 
         Assert(
             rendered,
-            "Runtime monitor, Studio rescue, instance sharing and BepInEx XAML instantiate and render with the real application resources.");
+            "Runtime monitor, Studio rescue, instance sharing, BepInEx, About and bound Plugin UI instantiate and render with the real application resources.");
     }
 
     private static async Task TestEventBusAsync()
@@ -1962,6 +2029,35 @@ internal static class Program
             ManagerPaths.ConfigureInstanceRoot(GameInstanceId.HF4, originalHf4);
             Directory.Delete(temporaryRoot, true);
         }
+    }
+
+    private static async Task TestApplicationUpdateServiceAsync()
+    {
+        const string releaseUrl =
+            "https://github.com/DevoLutioner/KoikatuManager/releases/tag/v3.8.1";
+        const string releaseJson = """
+            {
+              "tag_name": "v3.8.1",
+              "html_url": "https://github.com/DevoLutioner/KoikatuManager/releases/tag/v3.8.1",
+              "published_at": "2026-08-09T08:30:00Z"
+            }
+            """;
+        using var client = new HttpClient(
+            new StaticApplicationReleaseHandler(releaseJson));
+        var service = new ApplicationUpdateService(client);
+        var result = await service.CheckAsync("3.8.0", CancellationToken.None);
+
+        Assert(
+            result.UpdateAvailable &&
+            result.CurrentVersion == "3.8.0" &&
+            result.LatestVersion == "3.8.1" &&
+            result.ReleaseUrl == releaseUrl &&
+            result.PublishedAt == DateTimeOffset.Parse("2026-08-09T08:30:00Z"),
+            "Application update checks parse the trusted latest-release response and detect a newer version.");
+        Assert(
+            !ApplicationUpdateService.IsNewerRelease("3.8.0", "v3.8.0") &&
+            ApplicationUpdateService.IsNewerRelease("3.8.0", "v3.9.0"),
+            "Application update comparison handles v-prefixed semantic versions.");
     }
 
     private static async Task TestPluginUpdateWorkflowAsync()
@@ -4548,6 +4644,9 @@ internal static class Program
         public Task ShutdownAsync(CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
+    private sealed record AiBackendBindingHost(
+        KoikatuManager.App.ViewModels.AiBackendSettingsViewModel AiBackend);
+
     private sealed record FakeDedupeItem(
         string Guid,
         string? Version,
@@ -4583,6 +4682,30 @@ internal static class Program
                 });
             }
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+        }
+    }
+
+    private sealed class StaticApplicationReleaseHandler(
+        string releaseJson) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken)
+        {
+            if (request.RequestUri?.AbsoluteUri ==
+                ApplicationUpdateService.LatestReleaseApiUrl)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(
+                        releaseJson,
+                        Encoding.UTF8,
+                        "application/json")
+                });
+            }
+
+            return Task.FromResult(
+                new HttpResponseMessage(HttpStatusCode.NotFound));
         }
     }
 

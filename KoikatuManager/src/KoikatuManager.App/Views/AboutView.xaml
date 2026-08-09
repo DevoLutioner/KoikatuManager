@@ -1,0 +1,207 @@
+<UserControl x:Class="KoikatuManager.App.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Microsoft YaHei UI"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,8,24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="关于"
+                               FontSize="28"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="Koikatu 一站式管理器 · 非官方社区工具"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,5,0,0" />
+                </StackPanel>
+                <Border Grid.Column="1"
+                        Background="#183754"
+                        BorderBrush="{StaticResource AccentBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Padding="14,7"
+                        VerticalAlignment="Center">
+                    <TextBlock Foreground="{StaticResource AccentBrush}"
+                               FontWeight="SemiBold">
+                        <Run Text="v" /><Run Text="{Binding CurrentVersion, Mode=OneWay}" />
+                    </TextBlock>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource PanelCard}"
+                    Margin="0,18,0,0"
+                    Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="DevoLutioner"
+                                   FontSize="21"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="作者与维护者"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,3,0,0" />
+                        <TextBlock Text="感谢社区测试、反馈与每一位项目贡献者。"
+                                   Margin="0,14,0,0"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="20,0,0,0">
+                        <Button Content="作者主页"
+                                Command="{Binding OpenAuthorCommand}"
+                                Padding="15,8"
+                                Margin="0,0,8,0" />
+                        <Button Content="GitHub 仓库"
+                                Command="{Binding OpenRepositoryCommand}"
+                                Style="{StaticResource PrimaryButton}"
+                                Padding="15,8" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource PanelCard}"
+                    Margin="0,12,0,0"
+                    Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="自动更新检查"
+                                   FontSize="18"
+                                   FontWeight="SemiBold" />
+                        <Grid Margin="0,13,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="当前版本"
+                                       Style="{StaticResource MutedText}" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding CurrentVersion}"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="1"
+                                       Text="最新版本"
+                                       Style="{StaticResource MutedText}"
+                                       Margin="0,7,0,0" />
+                            <StackPanel Grid.Row="1"
+                                        Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        Margin="0,7,0,0">
+                                <TextBlock Text="{Binding LatestVersion}"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding PublishedAtText}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="12,0,0,0" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{Binding UpdateStatus}"
+                                   Margin="0,14,0,0"
+                                   TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding UpdateAvailable}" Value="True">
+                                            <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                        </DataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding CheckSucceeded}" Value="True" />
+                                                <Condition Binding="{Binding UpdateAvailable}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="隐私：仅通过 HTTPS 请求本项目的 GitHub Releases API；不会上传游戏路径、配置、角色卡或日志。"
+                                   Style="{StaticResource MutedText}"
+                                   FontSize="11"
+                                   Margin="0,10,0,0"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Margin="24,0,0,0">
+                        <Button Content="检查更新"
+                                Command="{Binding CheckForUpdatesCommand}"
+                                Padding="16,8" />
+                        <Button Content="打开最新版本"
+                                Command="{Binding OpenLatestReleaseCommand}"
+                                Style="{StaticResource PrimaryButton}"
+                                Padding="16,8"
+                                Margin="0,8,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="推荐项目"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Margin="0,22,0,10" />
+            <ItemsControl ItemsSource="{Binding Recommendations}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Margin" Value="0,0,10,0" />
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource PanelCard}"
+                                Padding="18"
+                                MinHeight="145">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Category}"
+                                               Foreground="{StaticResource AccentBrush}"
+                                               FontSize="11"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Title}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Margin="0,4,0,0" />
+                                </StackPanel>
+                                <TextBlock Grid.Row="1"
+                                           Text="{Binding Description}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0,9,0,10"
+                                           TextWrapping="Wrap" />
+                                <Button Grid.Row="2"
+                                        Content="查看项目"
+                                        Command="{Binding OpenCommand}"
+                                        HorizontalAlignment="Left"
+                                        Padding="13,6" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

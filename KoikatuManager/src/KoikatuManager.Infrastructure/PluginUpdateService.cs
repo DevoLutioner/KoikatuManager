@@ -1074,7 +1074,7 @@ public sealed class PluginUpdateService : IPluginUpdateService
             Timeout = TimeSpan.FromMinutes(10)
         };
         client.DefaultRequestHeaders.UserAgent.Add(
-            new ProductInfoHeaderValue("KoikatuManager", "3.7.0"));
+            new ProductInfoHeaderValue("KoikatuManager", "3.8.0"));
         client.DefaultRequestHeaders.Accept.Add(
             new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         client.DefaultRequestHeaders.Add(

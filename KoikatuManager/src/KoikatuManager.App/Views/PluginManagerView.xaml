@@ -28,7 +28,7 @@
                        Margin="0,5,0,0"
                        TextWrapping="Wrap">
                 <Run Text="读取真实 BepInEx 元数据与依赖；支持官方历史版本下载、兼容性预检、可回滚替换和 " />
-                <Run Text="{Binding DataContext.AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                <Run Text="{Binding DataContext.AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay}" />
                 <Run Text=" 脱敏分析" />
             </TextBlock>
         </StackPanel>

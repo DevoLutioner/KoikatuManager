@@ -35,6 +35,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         HistoryViewModel history,
         RestoreViewModel restore,
         DataToolsViewModel dataTools,
+        AboutViewModel about,
         AiBackendSettingsViewModel aiBackend)
     {
         Dashboard = dashboard;
@@ -49,6 +50,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         History = history;
         Restore = restore;
         DataTools = dataTools;
+        About = about;
         AiBackend = aiBackend;
         aiBackend.SaveCommand.RaiseCanExecuteChanged();
         aiBackend.PropertyChanged += (_, args) =>
@@ -92,6 +94,12 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         {
             NavigationItems.Add(item);
         }
+        NavigationItems.Add(new NavigationItemViewModel(
+            "about",
+            "关于",
+            "\uE946",
+            1000,
+            about));
 
         _selectedNavigation = NavigationItems.FirstOrDefault();
         Dashboard.RunRecordsChanged += async (_, _) =>
@@ -129,6 +137,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public HistoryViewModel History { get; }
     public RestoreViewModel Restore { get; }
     public DataToolsViewModel DataTools { get; }
+    public AboutViewModel About { get; }
     public AiBackendSettingsViewModel AiBackend { get; }
     public ObservableCollection<NavigationItemViewModel> NavigationItems { get; } = new();
 
@@ -178,6 +187,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         await InstanceLinks.RefreshAsync().ConfigureAwait(true);
         await History.RefreshAsync().ConfigureAwait(true);
         await Restore.RefreshAsync().ConfigureAwait(true);
+        await About.CheckForUpdatesAsync().ConfigureAwait(true);
     }
 
     public ManagerSettings MergeAiSettings(ManagerSettings current) =>

@@ -37,6 +37,19 @@ function Get-RelativePath([string]$Root, [string]$Path) {
     return $Path.Substring($Root.Length).TrimStart('\').Replace('\', '/')
 }
 
+function Get-Sha256([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString(
+            $sha256.ComputeHash($stream)).Replace('-', '')
+    }
+    finally {
+        $sha256.Dispose()
+        $stream.Dispose()
+    }
+}
+
 function Test-TextContent([string]$Path, [string]$DisplayPath) {
     $content = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8)
     if ($content -match '(?<![A-Za-z0-9_])[A-Za-z]:\\') {
@@ -94,6 +107,7 @@ foreach ($relativePath in $relativeFiles) {
 $allowedTopLevel = @(
     'KoikatuManager.exe',
     'README.zh-CN.txt',
+    'CHANGELOG.zh-CN.md',
     'release-manifest.json',
     'Tools'
 )
@@ -121,8 +135,8 @@ else {
     try {
         $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 |
             ConvertFrom-Json
-        if ($manifest.product -ne 'KoikatuManager' -or $manifest.version -ne '3.7.0') {
-            Add-Violation 'Release manifest product/version is not the public 3.7.0 identity.'
+        if ($manifest.product -ne 'KoikatuManager' -or $manifest.version -ne '3.8.0') {
+            Add-Violation 'Release manifest product/version is not the public 3.8.0 identity.'
         }
         if ($manifest.includesUserData -ne $false) {
             Add-Violation 'Release manifest does not explicitly reject bundled user data.'
@@ -187,7 +201,7 @@ if (-not [string]::IsNullOrWhiteSpace($ArchivePath)) {
                 finally {
                     $sha.Dispose()
                 }
-                $diskHash = (Get-FileHash -LiteralPath $diskPath -Algorithm SHA256).Hash
+                $diskHash = Get-Sha256 $diskPath
                 if ($entryHash -ne $diskHash) {
                     Add-Violation "ZIP content differs from audited file: $relative"
                 }
