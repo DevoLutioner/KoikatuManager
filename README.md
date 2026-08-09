@@ -35,6 +35,9 @@ Koikatu 多实例管理工具（Windows x64 · 非官方社区工具）。
 ### 实时监控（RuntimeMonitor）
 
 - 每 2 秒采样进程、场景、ReShade 预设与渲染日志；安装内置桥接后可查看游戏内对象/材质/纹理统计。
+- “形体物理联动”同时显示 Soma Dynamics 与 MMD DynamicBone Stabilizer 的安装版本、
+  当前加载/MMD 活动、最近插件事件，并提示仍启用的 BreastPhysicsController、
+  BPC Auto Default 或 DisableHipDynamicBones。
 - 操作：`托管 GC`、`卸载未使用资源`、自动清理阈值（GB，1–512），可选「自动清理（超过阈值时）」。
 - 「强制关闭并标记为主动退出」：本次不再记为非正常事故，但未保存内容会丢失。
 - GC/卸载需桥接在线，在主线程执行会短暂卡顿；自动清理每 10 分钟最多一次。
@@ -132,4 +135,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Build-KoikatuManager.ps1
 
 ## 免责声明
 
-本项目是非官方社区工具，与游戏官方及发行商无关，不包含 Koikatu、HF Patch、插件、MOD 或用户数据。相关仓库：[FleshPhysicsController](https://github.com/DevoLutioner/FleshPhysicsController)。
+本项目是非官方社区工具，与游戏官方及发行商无关，不包含 Koikatu、HF Patch、插件、MOD 或用户数据。相关仓库：[Soma Dynamics](https://github.com/DevoLutioner/SomaDynamics)、[MMD DynamicBone Stabilizer](https://github.com/DevoLutioner/MmdDynamicBoneStabilizer)。

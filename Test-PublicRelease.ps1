@@ -135,8 +135,8 @@ else {
     try {
         $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 |
             ConvertFrom-Json
-        if ($manifest.product -ne 'KoikatuManager' -or $manifest.version -ne '3.8.0') {
-            Add-Violation 'Release manifest product/version is not the public 3.8.0 identity.'
+        if ($manifest.product -ne 'KoikatuManager' -or $manifest.version -ne '3.8.1') {
+            Add-Violation 'Release manifest product/version is not the public 3.8.1 identity.'
         }
         if ($manifest.includesUserData -ne $false) {
             Add-Violation 'Release manifest does not explicitly reject bundled user data.'

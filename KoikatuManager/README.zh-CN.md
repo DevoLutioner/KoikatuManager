@@ -1,4 +1,4 @@
-﻿# Koikatu 一站式管理器 3.8.0
+﻿# Koikatu 一站式管理器 3.8.1
 
 这是一个 Windows x64 多实例管理器，面向不同位置、不同版本的 Koikatu 整合包。
 首次启动时选择游戏根目录或使用自动发现；程序不假设固定盘符，也不附带任何
@@ -9,6 +9,8 @@
 - 添加、发现、重命名和切换任意数量的游戏实例。
 - 使用独立注册表启动配置运行 Studio、游戏本体或 VR。
 - 监控运行状态、日志、内存、场景载入和 ReShade 状态。
+- 在“实时监控”中联动显示 Soma Dynamics 与 MMD DynamicBone Stabilizer 的安装版本、
+  当前会话加载状态、MMD 活动、最近结构化日志，并检测仍启用的旧 BPC 冲突。
 - 索引角色卡、场景、插件、MOD 和资源依赖。
 - 检查插件依赖与官方版本，并以可回滚方式更新或隔离。
 - 检测并一键安装/修复 Koikatu 完整 BepInEx 环境（官方核心 + IPA 兼容层 + KK 专用 patcher），内置离线套件且所有改动可回滚。
@@ -20,7 +22,8 @@
 - 所有文件修改统一使用操作计划、备份、哈希验证和回滚。
 - 可选的 OpenAI Codex 分析只使用经过确认的脱敏预览。
 - 新增“关于”页面，展示作者与项目入口，并在启动后自动检查 GitHub Releases 更新。
-- 推荐作者维护的 Flesh Physics Controller 与 Maker Fullscreen Cam；链接固定指向公开 GitHub 仓库。
+- 推荐作者维护的 Soma Dynamics、MMD DynamicBone Stabilizer 与 Maker Fullscreen Cam；
+  链接固定指向公开 GitHub 仓库。
 
 ## 数据位置
 

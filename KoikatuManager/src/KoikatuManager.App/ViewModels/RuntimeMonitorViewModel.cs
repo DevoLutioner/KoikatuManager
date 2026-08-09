@@ -70,6 +70,14 @@ public sealed class RuntimeMonitorViewModel : ObservableObject, IDisposable
         OpenIncidentFolderCommand = new RelayCommand(
             OpenIncidentFolder,
             () => !string.IsNullOrWhiteSpace(LatestIncidentPath));
+        OpenPhysicsLogCommand = new RelayCommand(
+            OpenPhysicsLog,
+            () => File.Exists(Snapshot?.Physics?.LogPath));
+        OpenSomaReleaseCommand = new RelayCommand(
+            () => _dialogs.OpenUrl("https://github.com/DevoLutioner/SomaDynamics/releases"));
+        OpenMmdStabilizerReleaseCommand = new RelayCommand(
+            () => _dialogs.OpenUrl(
+                "https://github.com/DevoLutioner/MmdDynamicBoneStabilizer/releases"));
         _instanceSubscription = events.Subscribe<InstanceChangedEvent>(changed =>
         {
             var dispatcher = System.Windows.Application.Current.Dispatcher;
@@ -101,6 +109,9 @@ public sealed class RuntimeMonitorViewModel : ObservableObject, IDisposable
     public AsyncRelayCommand CollectGarbageCommand { get; }
     public AsyncRelayCommand UnloadUnusedAssetsCommand { get; }
     public RelayCommand OpenIncidentFolderCommand { get; }
+    public RelayCommand OpenPhysicsLogCommand { get; }
+    public RelayCommand OpenSomaReleaseCommand { get; }
+    public RelayCommand OpenMmdStabilizerReleaseCommand { get; }
 
     public RuntimeSnapshot? Snapshot
     {
@@ -361,6 +372,38 @@ public sealed class RuntimeMonitorViewModel : ObservableObject, IDisposable
           $"托管堆 {FormatBytes(BridgeSnapshot.ManagedMemoryBytes)} · " +
           $"Unity 已分配 {FormatBytes(BridgeSnapshot.UnityAllocatedBytes)}"
         : "游戏内内存采样尚不可用";
+
+    public string PhysicsOverallText => Snapshot?.Physics?.OverallStatus ?? "等待插件状态采样";
+
+    public string SomaStatusText => FormatPhysicsPluginStatus(
+        Snapshot?.Physics?.SomaDynamics);
+
+    public string SomaDetailText => Snapshot?.Physics?.SomaDynamics.Detail ??
+                                    "扫描安装文件与 BepInEx 日志后显示最近预设和胸臀应用状态。";
+
+    public string MmdStabilizerStatusText => FormatPhysicsPluginStatus(
+        Snapshot?.Physics?.MmdDynamicBoneStabilizer);
+
+    public string MmdStabilizerDetailText =>
+        Snapshot?.Physics?.MmdDynamicBoneStabilizer.Detail ??
+        "播放 MMD 后显示头发、衣物、裙骨链与球形碰撞体的最近活动。";
+
+    public string PhysicsConflictText
+    {
+        get
+        {
+            var conflicts = Snapshot?.Physics?.ActiveLegacyConflicts;
+            return conflicts is null || conflicts.Count == 0
+                ? "兼容检查：未发现启用中的旧 BPC 控制器"
+                : "冲突警告：请停用 " + string.Join("、", conflicts);
+        }
+    }
+
+    public string PhysicsRecentEventsText => Snapshot?.Physics?.RecentEvents.Count > 0
+        ? string.Join(Environment.NewLine, Snapshot.Physics.RecentEvents)
+        : "当前日志中还没有 Soma Dynamics 或 MMD 稳定器事件。";
+
+    public string PhysicsLogPathText => Snapshot?.Physics?.LogPath ?? "尚未找到 BepInEx 日志";
 
     public string LastUpdatedText => Snapshot is null
         ? "尚未更新"
@@ -676,6 +719,28 @@ public sealed class RuntimeMonitorViewModel : ObservableObject, IDisposable
         }
     }
 
+    private void OpenPhysicsLog()
+    {
+        var path = Snapshot?.Physics?.LogPath;
+        if (!string.IsNullOrWhiteSpace(path) && File.Exists(path))
+        {
+            _dialogs.OpenFolder(path);
+        }
+    }
+
+    private static string FormatPhysicsPluginStatus(PhysicsPluginObservation? plugin)
+    {
+        if (plugin is null)
+        {
+            return "等待检测";
+        }
+
+        var version = string.IsNullOrWhiteSpace(plugin.Version)
+            ? string.Empty
+            : " " + plugin.Version;
+        return plugin.DisplayName + version + " · " + plugin.State;
+    }
+
     private void NotifySnapshotProperties()
     {
         foreach (var property in new[]
@@ -687,7 +752,10 @@ public sealed class RuntimeMonitorViewModel : ObservableObject, IDisposable
                      nameof(ReShadeDetailText), nameof(TechniqueText), nameof(RenderSummary),
                      nameof(RenderCountersText), nameof(BridgeObjectText), nameof(BridgeRenderText),
                      nameof(BridgeMemoryText), nameof(BridgeOperationText), nameof(IsBridgeLive),
-                     nameof(LastUpdatedText)
+                     nameof(PhysicsOverallText), nameof(SomaStatusText), nameof(SomaDetailText),
+                     nameof(MmdStabilizerStatusText), nameof(MmdStabilizerDetailText),
+                     nameof(PhysicsConflictText), nameof(PhysicsRecentEventsText),
+                     nameof(PhysicsLogPathText), nameof(LastUpdatedText)
                  })
         {
             OnPropertyChanged(property);
@@ -704,6 +772,7 @@ public sealed class RuntimeMonitorViewModel : ObservableObject, IDisposable
         InstallBridgeCommand.RaiseCanExecuteChanged();
         CollectGarbageCommand.RaiseCanExecuteChanged();
         UnloadUnusedAssetsCommand.RaiseCanExecuteChanged();
+        OpenPhysicsLogCommand.RaiseCanExecuteChanged();
     }
 
     private void OnError(Exception exception)

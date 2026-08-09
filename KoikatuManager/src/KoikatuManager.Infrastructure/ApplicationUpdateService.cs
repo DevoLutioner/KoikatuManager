@@ -95,7 +95,7 @@ public sealed class ApplicationUpdateService : IApplicationUpdateService
             Timeout = TimeSpan.FromSeconds(10)
         };
         client.DefaultRequestHeaders.UserAgent.Add(
-            new ProductInfoHeaderValue("KoikatuManager", "3.8.0"));
+            new ProductInfoHeaderValue("KoikatuManager", "3.8.1"));
         return client;
     }
 

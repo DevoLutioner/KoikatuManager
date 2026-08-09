@@ -42,7 +42,7 @@
                                    TextWrapping="Wrap" />
                     </StackPanel>
                     <TextBlock Grid.Column="1"
-                               Text="公开版 3.8.0"
+                               Text="公开版 3.8.1"
                                Foreground="{StaticResource AccentBrush}"
                                FontWeight="Bold"
                                VerticalAlignment="Top" />
