@@ -7,6 +7,19 @@ $windowsPowerShell = Join-Path `
     ([Environment]::GetFolderPath([Environment+SpecialFolder]::System)) `
     'WindowsPowerShell\v1.0\powershell.exe'
 
+function Get-TestSha256([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString(
+            $sha256.ComputeHash($stream)).Replace('-', '')
+    }
+    finally {
+        $sha256.Dispose()
+        $stream.Dispose()
+    }
+}
+
 Describe 'Koikatu auto-repair backend' {
     It 'has valid PowerShell syntax' {
         foreach ($path in @($backend, $restore, $launcher)) {
@@ -49,7 +62,7 @@ Describe 'Koikatu auto-repair backend' {
             ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }
             $before = @{}
             foreach ($path in $watched) {
-                $before[$path] = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+                $before[$path] = Get-TestSha256 $path
             }
 
             $lines = @(& $windowsPowerShell -NoLogo -NoProfile -ExecutionPolicy Bypass -File $backend `
@@ -62,7 +75,7 @@ Describe 'Koikatu auto-repair backend' {
             @($events | Where-Object type -eq 'finding').Count | Should BeGreaterThan 0
 
             foreach ($path in $watched) {
-                (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash | Should Be $before[$path]
+                (Get-TestSha256 $path) | Should Be $before[$path]
             }
         }
     }
@@ -105,7 +118,7 @@ Describe 'Koikatu auto-repair backend' {
             'UnityEngine.Object:FindObjectsOfType<object> ()',
             'Unity.ConsoleK.BepInEx.ConsolePlugin:RunThread ()'
         ) | Set-Content -LiteralPath (Join-Path $gameRoot 'output_log.txt') -Encoding UTF8
-        $originalHash = (Get-FileHash -LiteralPath $vngePath -Algorithm SHA256).Hash
+        $originalHash = Get-TestSha256 $vngePath
 
         $scanLines = @(& $windowsPowerShell -NoLogo -NoProfile -ExecutionPolicy Bypass -File $backend `
             -Mode Scan -Instance $instance -App Studio -RepairMode DetectOnly `
@@ -127,13 +140,13 @@ Describe 'Koikatu auto-repair backend' {
         $applyEvents = @($applyLines | ForEach-Object { $_ | ConvertFrom-Json })
         ($applyEvents | Where-Object type -eq 'complete').data.appliedCount | Should Be 1
         [IO.File]::ReadAllText($vngePath) | Should Match 'Thread\.Sleep\(15000\)'
-        (Get-FileHash -LiteralPath $vngePath -Algorithm SHA256).Hash | Should Not Be $originalHash
+        (Get-TestSha256 $vngePath) | Should Not Be $originalHash
 
         $restoreLines = @(& $windowsPowerShell -NoLogo -NoProfile -ExecutionPolicy Bypass -File $restore `
             -Instance $instance -RunId $runId -ConfirmRestore `
             -GameRoot $gameRoot -ProfilesRoot $profilesRoot -OutputFormat JsonLines)
         $restoreEvents = @($restoreLines | ForEach-Object { $_ | ConvertFrom-Json })
         ($restoreEvents | Where-Object type -eq 'complete').data.restoredCount | Should Be 1
-        (Get-FileHash -LiteralPath $vngePath -Algorithm SHA256).Hash | Should Be $originalHash
+        (Get-TestSha256 $vngePath) | Should Be $originalHash
     }
 }

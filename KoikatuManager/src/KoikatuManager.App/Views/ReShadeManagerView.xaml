@@ -33,7 +33,7 @@
                            Margin="0,5,0,0"
                            TextWrapping="Wrap">
                     <Run Text="管理预设、对照截图、配置诊断和 Add-on，并通过受控的 " />
-                    <Run Text="{Binding DataContext.AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                    <Run Text="{Binding DataContext.AiBackend.BackendLabel, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay}" />
                     <Run Text=" 图片分析获得调参建议。" />
                 </TextBlock>
             </StackPanel>

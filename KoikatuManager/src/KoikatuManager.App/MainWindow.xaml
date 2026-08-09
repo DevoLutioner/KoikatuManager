@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:KoikatuManager.App.ViewModels"
         xmlns:views="clr-namespace:KoikatuManager.App.Views"
-        Title="Koikatu 一站式管理器 3.7.0"
+        Title="Koikatu 一站式管理器 3.8.0"
         Icon="Assets/KoikatuManager.ico"
         Background="{StaticResource WindowBrush}"
         Width="1380"
@@ -47,6 +47,9 @@
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:DataToolsViewModel}">
             <views:DataToolsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+            <views:AboutView />
         </DataTemplate>
         <Style x:Key="NavigationItemStyle" TargetType="ListBoxItem">
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
@@ -247,9 +250,10 @@
                                        Text="Codex/opencode 只发脱敏提示词，非交互会话自动拒绝工具请求；opencode 会在本机保留会话记录；DeepSeek 仅调用官方 API。" />
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="公开版 3.7 · API v2"
-                               Style="{StaticResource MutedText}"
-                               FontSize="11" />
+                    <TextBlock Style="{StaticResource MutedText}"
+                               FontSize="11">
+                        <Run Text="公开版 " /><Run Text="{Binding About.CurrentVersion, Mode=OneWay}" /><Run Text=" · API v2" />
+                    </TextBlock>
                     <TextBlock Text="不加载第三方 DLL"
                                Style="{StaticResource MutedText}"
                                FontSize="11"

@@ -24,10 +24,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Build-KoikatuManager.ps1
 
 默认输出：
 
-- `dist\KoikatuManager-3.7.0-win-x64\`
-- `dist\KoikatuManager-3.7.0-win-x64.zip`
-- `dist\KoikatuManager-3.7.0-win-x64.zip.sha256`
-- `dist\KoikatuManager-3.7.0-source.zip`
+- `dist\KoikatuManager-3.8.0-win-x64\`
+- `dist\KoikatuManager-3.8.0-win-x64.zip`
+- `dist\KoikatuManager-3.8.0-win-x64.zip.sha256`
+- `dist\KoikatuManager-3.8.0-source.zip`
 
 重复构建时使用 `-Force` 替换已有产物。发布目录和源代码包均经过
 `Test-PublicRelease.ps1` 的路径、数据文件、开发标识与归档一致性检查。
@@ -37,7 +37,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Build-KoikatuManager.ps1
 ```text
 KoikatuManager\           工作源码仓库
 FleshPhysicsController\   躯体肉感物理控制器插件（独立工程：源码/构建/发行包/交接文档）
-releases\                 历史发布目录与 ZIP（含 3.5 / 3.6 的 win-x64 与 source 包；最新 3.7 产物在 dist\）
+releases\                 历史发布目录与 ZIP；最新 3.8 产物在 dist\
 Build-KoikatuManager.ps1  管理器构建脚本（输出到 dist\）
 Test-PublicRelease.ps1    公开发布审计
 其余 .ps1                 实例启动 / 自动修复 / 数据同步等维护脚本

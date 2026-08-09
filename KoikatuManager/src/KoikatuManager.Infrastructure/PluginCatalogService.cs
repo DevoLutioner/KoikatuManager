@@ -1432,7 +1432,7 @@ public sealed class PluginCatalogService(
             Timeout = TimeSpan.FromSeconds(12)
         };
         client.DefaultRequestHeaders.UserAgent.ParseAdd(
-            "KoikatuManager/3.7.0 (+local fixed-whitelist catalog)");
+            "KoikatuManager/3.8.0 (+local fixed-whitelist catalog)");
         client.DefaultRequestHeaders.Accept.ParseAdd(
             "application/vnd.github+json");
         return client;

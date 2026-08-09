@@ -1,4 +1,4 @@
-﻿# Koikatu 一站式管理器 3.7.0
+﻿# Koikatu 一站式管理器 3.8.0
 
 这是一个 Windows x64 多实例管理器，面向不同位置、不同版本的 Koikatu 整合包。
 首次启动时选择游戏根目录或使用自动发现；程序不假设固定盘符，也不附带任何
@@ -19,6 +19,8 @@
 - 识别 VNGE/Unity Console 在 Studio 场景切换期触发的后台线程原生崩溃，并提供可回滚的稳定等待修复。
 - 所有文件修改统一使用操作计划、备份、哈希验证和回滚。
 - 可选的 OpenAI Codex 分析只使用经过确认的脱敏预览。
+- 新增“关于”页面，展示作者与项目入口，并在启动后自动检查 GitHub Releases 更新。
+- 推荐作者维护的 Flesh Physics Controller 与 Maker Fullscreen Cam；链接固定指向公开 GitHub 仓库。
 
 ## 数据位置
 

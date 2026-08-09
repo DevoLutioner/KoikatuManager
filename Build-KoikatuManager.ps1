@@ -18,7 +18,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$version = '3.7.0'
+$version = '3.8.0'
 $runtime = 'win-x64'
 $solutionRoot = Join-Path $PSScriptRoot 'KoikatuManager'
 $solution = Join-Path $solutionRoot 'KoikatuManager.sln'
@@ -59,6 +59,19 @@ $forbiddenBuildMarkers = @(
     $resolvedBridgeRoot,
     [Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile)
 ) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -Unique
+
+function Get-Sha256([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString(
+            $sha256.ComputeHash($stream)).Replace('-', '')
+    }
+    finally {
+        $sha256.Dispose()
+        $stream.Dispose()
+    }
+}
 
 function Assert-SafeDirectoryTarget([string]$Path) {
     $resolved = [IO.Path]::GetFullPath($Path).TrimEnd('\')
@@ -231,6 +244,10 @@ try {
         -LiteralPath (Join-Path $solutionRoot 'packaging\PUBLIC-README.zh-CN.txt') `
         -Destination (Join-Path $stagingDirectory 'README.zh-CN.txt') `
         -Force
+    Copy-Item `
+        -LiteralPath (Join-Path $PSScriptRoot 'CHANGELOG.zh-CN.md') `
+        -Destination (Join-Path $stagingDirectory 'CHANGELOG.zh-CN.md') `
+        -Force
 
     $executable = Join-Path $stagingDirectory 'KoikatuManager.exe'
     if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
@@ -254,22 +271,22 @@ try {
         bridgeBuildInputs = @(
             [ordered]@{
                 name = 'BepInEx.dll'
-                sha256 = (Get-FileHash -LiteralPath $bepInExReference -Algorithm SHA256).Hash
+                sha256 = Get-Sha256 $bepInExReference
             },
             [ordered]@{
                 name = '0Harmony.dll'
-                sha256 = (Get-FileHash -LiteralPath $harmonyReference -Algorithm SHA256).Hash
+                sha256 = Get-Sha256 $harmonyReference
             },
             [ordered]@{
                 name = 'UnityEngine.dll'
-                sha256 = (Get-FileHash -LiteralPath $unityReference -Algorithm SHA256).Hash
+                sha256 = Get-Sha256 $unityReference
             }
         )
         files = @($payloadFiles | ForEach-Object {
             [ordered]@{
                 path = $_.FullName.Substring($stagingDirectory.Length + 1)
                 sizeBytes = $_.Length
-                sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
+                sha256 = Get-Sha256 $_.FullName
             }
         })
     }
@@ -298,7 +315,7 @@ try {
         -Path (Join-Path $stagingDirectory '*') `
         -DestinationPath $resolvedArchivePath `
         -CompressionLevel Optimal
-    $archiveHash = (Get-FileHash -LiteralPath $resolvedArchivePath -Algorithm SHA256).Hash
+    $archiveHash = Get-Sha256 $resolvedArchivePath
     Set-Content `
         -LiteralPath ($resolvedArchivePath + '.sha256') `
         -Value ($archiveHash + ' *' + (Split-Path -Leaf $resolvedArchivePath)) `
@@ -312,6 +329,7 @@ try {
             'Test-PublicRelease.ps1',
             'global.json',
             'README.zh-CN.md',
+            'CHANGELOG.zh-CN.md',
             'Invoke-KoikatuAutoRepair.ps1',
             'Restore-KoikatuAutoRepair.ps1',
             'Start-KoikatuProfile.ps1',
@@ -379,7 +397,7 @@ try {
             -Path $sourceStagingDirectory `
             -DestinationPath $resolvedSourceArchivePath `
             -CompressionLevel Optimal
-        $sourceHash = (Get-FileHash -LiteralPath $resolvedSourceArchivePath -Algorithm SHA256).Hash
+        $sourceHash = Get-Sha256 $resolvedSourceArchivePath
         Set-Content `
             -LiteralPath ($resolvedSourceArchivePath + '.sha256') `
             -Value ($sourceHash + ' *' + (Split-Path -Leaf $resolvedSourceArchivePath)) `

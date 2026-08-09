@@ -105,6 +105,7 @@ public partial class App : System.Windows.Application
                 operations,
                 restore);
             var dataTools = new InstanceDataToolsService(instances);
+            var applicationUpdates = new ApplicationUpdateService();
             var externalChangeJournal =
                 new ExternalPluginChangeJournalService(reports, instances);
 
@@ -253,6 +254,9 @@ public partial class App : System.Windows.Application
             var aiBackendViewModel = new AiBackendSettingsViewModel(
                 _settings,
                 aiBackendOptions);
+            var aboutViewModel = new AboutViewModel(
+                applicationUpdates,
+                dialogs);
             _viewModel = new MainViewModel(
                 catalog,
                 dashboard,
@@ -267,6 +271,7 @@ public partial class App : System.Windows.Application
                 history,
                 restoreViewModel,
                 dataToolsViewModel,
+                aboutViewModel,
                 aiBackendViewModel);
             _eventSubscriptions.Add(events.Subscribe<OperationCompletedEvent>(async _ =>
             {
