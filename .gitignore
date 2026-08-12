@@ -7,3 +7,16 @@ dist/
 *.tmp
 *.log
 *.dmp
+
+# 独立插件仓库（各自在 GitHub 上单独维护，不纳入本仓库）
+FleshPhysicsController/
+MmdDynamicBoneStabilizer/
+StudioFrameStabilizer/
+KoikatuMakerFullscreenCam/
+SomaDynamics-KKS/
+
+# 本地发布/备份产物
+backups/
+releases/
+_broken_archive/
+KoikatuManager/packaging/ThighPhysicsController_*
